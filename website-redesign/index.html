@@ -877,7 +877,7 @@ img{max-width:100%;display:block}
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2026 Capital Plus All rights reserved.</p>
+    <p>&copy; <span data-year>2027</span> Capital Plus All rights reserved.</p>
   </div>
 </footer>
 
@@ -896,6 +896,13 @@ const observer=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
 },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.animate').forEach(el=>observer.observe(el));
+</script>
+<script>
+  // Keep the copyright year current. Only moves forward, in case a visitor's clock is behind.
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    var year = new Date().getFullYear();
+    if (year > Number(el.textContent)) el.textContent = year;
+  });
 </script>
 </body>
 </html>

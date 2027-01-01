@@ -1242,7 +1242,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Capital Plus All rights reserved.</p>
+            <p>&copy; <span data-year>2027</span> Capital Plus All rights reserved.</p>
         </div>
     </footer>
 
@@ -1309,5 +1309,12 @@
             });
         });
     </script>
+<script>
+  // Keep the copyright year current. Only moves forward, in case a visitor's clock is behind.
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    var year = new Date().getFullYear();
+    if (year > Number(el.textContent)) el.textContent = year;
+  });
+</script>
 </body>
 </html>
